@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三為契約と通常仲介</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* Layout: 一枚の重要事項説明書のような縦組みの資料。左右比較は 2 カラム → スマホで 1 カラム。 */
+:root {
+  --paper: #f5f7f9;
+  --sheet: #ffffff;
+  --ink: #1b2433;
+  --muted: #5a6577;
+  --rule: #d5dbe4;
+  --broker: #2a6f86;      /* 通常仲介 */
+  --broker-soft: #e3f0f4;
+  --sanmi: #c2432b;       /* 三為（朱） */
+  --sanmi-soft: #fbe9e4;
+  --warn-soft: #fff6dc;
+  --warn: #8a6100;
+  --f-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --f-data: "BIZ UDPGothic", "Hiragino Sans", "Meiryo", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161d; --sheet: #1a2029; --ink: #e6eaf0; --muted: #9aa5b5; --rule: #2e3744;
+    --broker: #6cb9d1; --broker-soft: #18303a; --sanmi: #f0826b; --sanmi-soft: #3a211c;
+    --warn-soft: #33290f; --warn: #e7c46a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161d; --sheet: #1a2029; --ink: #e6eaf0; --muted: #9aa5b5; --rule: #2e3744;
+  --broker: #6cb9d1; --broker-soft: #18303a; --sanmi: #f0826b; --sanmi-soft: #3a211c;
+  --warn-soft: #33290f; --warn: #e7c46a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.85;
+  padding-inline: 16px;
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 960px; margin-inline: auto; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.35; margin: 0; }
+p { margin: 0; }
+.prose { max-width: 40em; display: grid; gap: 12px; }
+
+/* Header */
+header { display: grid; gap: 16px; border-bottom: 2px solid var(--ink); padding-block-end: 28px; }
+.doc-label { font-family: var(--f-data); font-size: 12px; letter-spacing: .14em; color: var(--muted); }
+h1 { font-size: clamp(30px, 6vw, 48px); font-weight: 800; }
+h1 .vs { font-size: .55em; color: var(--muted); padding-inline: .3em; font-weight: 600; }
+.lead { font-size: 17px; max-width: 38em; }
+
+/* Section heads */
+section { display: grid; gap: 24px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--rule); padding-block-end: 10px; flex-wrap: wrap; }
+.sec-head .no { font-family: var(--f-data); font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+h2 { font-size: clamp(22px, 4vw, 28px); font-weight: 800; }
+h3 { font-size: 19px; font-weight: 600; }
+
+/* Tags */
+.tag { display: inline-block; font-family: var(--f-data); font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 2px 10px; border-radius: 3px; white-space: nowrap; }
+.tag.b { background: var(--broker-soft); color: var(--broker); }
+.tag.s { background: var(--sanmi-soft); color: var(--sanmi); }
+
+/* One-line summary */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.sum { background: var(--sheet); border: 1px solid var(--rule); border-top: 4px solid var(--c); padding: 22px; display: grid; gap: 10px; min-width: 0; }
+.sum.b { --c: var(--broker); }
+.sum.s { --c: var(--sanmi); }
+.sum .role { font-family: var(--f-display); font-size: 22px; font-weight: 800; color: var(--c); }
+.sum .role small { font-family: var(--f-body); font-size: 14px; color: var(--muted); font-weight: 500; }
+
+/* Diagrams */
+.diagrams { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); padding: 18px 18px 14px; display: grid; gap: 10px; min-width: 0; }
+figcaption { font-size: 14px; color: var(--muted); }
+.svgbox { overflow-x: auto; }
+svg { display: block; width: 100%; height: auto; min-width: 300px; font-family: var(--f-body); }
+svg .node { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5; }
+svg .node-b { fill: var(--broker-soft); stroke: var(--broker); stroke-width: 1.5; }
+svg .node-s { fill: var(--sanmi-soft); stroke: var(--sanmi); stroke-width: 1.5; }
+svg .t { fill: var(--ink); font-size: 15px; font-weight: 700; }
+svg .ts { fill: var(--muted); font-size: 11.5px; }
+svg .lb { fill: var(--broker); font-size: 12px; font-weight: 700; }
+svg .ls { fill: var(--sanmi); font-size: 12px; font-weight: 700; }
+svg .li { fill: var(--ink); font-size: 12px; font-weight: 700; }
+svg .ln-ink { stroke: var(--ink); stroke-width: 2; fill: none; }
+svg .ln-b { stroke: var(--broker); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+svg .ln-s { stroke: var(--sanmi); stroke-width: 2; fill: none; }
+svg .ln-reg { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 2 0; }
+svg .ah-ink { fill: var(--ink); }
+svg .ah-s { fill: var(--sanmi); }
+svg .ah-b { fill: var(--broker); }
+
+/* Table */
+.tablebox { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); }
+table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 15px; }
+th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); line-height: 1.7; }
+thead th { font-family: var(--f-data); font-size: 13px; letter-spacing: .06em; background: var(--paper); }
+thead th.b { color: var(--broker); }
+thead th.s { color: var(--sanmi); }
+tbody th { font-weight: 700; width: 22%; white-space: nowrap; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+td strong { font-weight: 700; }
+
+/* Money example */
+.money { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.ledger { background: var(--sheet); border: 1px solid var(--rule); padding: 20px 22px; display: grid; gap: 14px; min-width: 0; }
+.ledger dl { margin: 0; display: grid; grid-template-columns: 1fr auto; row-gap: 8px; column-gap: 16px; font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+.ledger dt { color: var(--muted); font-size: 14px; }
+.ledger dd { margin: 0; text-align: right; font-size: 15px; }
+.ledger .total { border-top: 1px solid var(--ink); padding-block-start: 8px; color: var(--ink); font-weight: 700; }
+.ledger .note { font-size: 13px; color: var(--muted); }
+.assume { font-size: 14px; color: var(--muted); }
+
+/* Steps (real sequence) */
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: st; }
+ol.steps li { counter-increment: st; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding-block: 14px; border-bottom: 1px dashed var(--rule); }
+ol.steps li:last-child { border-bottom: 0; }
+ol.steps li::before { content: counter(st); font-family: var(--f-display); font-weight: 800; font-size: 22px; color: var(--sanmi); line-height: 1.4; text-align: center; }
+ol.steps b { display: block; }
+ol.steps span { color: var(--muted); font-size: 15px; }
+
+/* Pros / cons */
+.pc { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.pc > div { background: var(--sheet); border: 1px solid var(--rule); padding: 20px 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.pc ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 8px; }
+.pc .who { font-family: var(--f-data); font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+
+.callout { background: var(--warn-soft); border: 1px solid var(--rule); padding: 18px 22px; display: grid; gap: 8px; }
+.callout h3 { color: var(--warn); font-size: 17px; }
+.callout ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 6px; }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; }
+details { background: var(--sheet); border: 1px solid var(--rule); padding: 0 20px; }
+summary { cursor: pointer; padding-block: 16px; font-weight: 700; list-style: none; display: flex; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "Q"; font-family: var(--f-display); color: var(--sanmi); font-weight: 800; }
+summary:focus-visible { outline: 2px solid var(--sanmi); outline-offset: 2px; }
+details[open] summary { border-bottom: 1px dashed var(--rule); }
+details .a { padding-block: 14px 18px; display: grid; gap: 8px; }
+
+/* Glossary */
+dl.gloss { margin: 0; display: grid; grid-template-columns: minmax(8em, max-content) 1fr; gap: 12px 24px; }
+dl.gloss dt { font-weight: 700; }
+dl.gloss dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) {
+  dl.gloss { grid-template-columns: 1fr; gap: 2px; }
+  dl.gloss dd { margin-block-end: 12px; }
+}
+
+footer { border-top: 1px solid var(--rule); padding-block-start: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="doc-label">不動産売買の基礎資料 ／ 買主・売主向け</div>
+  <h1>三為契約<span class="vs">と</span>通常の仲介</h1>
+  <p class="lead">どちらも「不動産会社を通して家や土地を買う」ことに変わりはありません。違うのは、その会社が<strong>売主と買主をつなぐだけ</strong>なのか、<strong>自分が売主になって売る</strong>のか、という立場です。この資料では、その違いが価格・手数料・保証・登記にどう表れるかを順に説明します。</p>
+</header>
+
+<!-- 1 -->
+<section>
+  <div class="sec-head"><span class="no">SECTION 1</span><h2>ひとことで言うと</h2></div>
+  <div class="summary">
+    <div class="sum b">
+      <span class="tag b">通常の仲介</span>
+      <div class="role">業者は「つなぐ人」<br><small>契約の当事者ではない</small></div>
+      <p>売主と買主が直接、売買契約を結びます。不動産会社は物件紹介・条件調整・書類作成を担当し、成功報酬として<strong>仲介手数料</strong>を受け取ります。</p>
+    </div>
+    <div class="sum s">
+      <span class="tag s">三為契約</span>
+      <div class="role">業者は「いったん買って売る人」<br><small>契約の当事者だが、登記には出てこない</small></div>
+      <p>正式名称は<strong>「第三者のためにする契約」</strong>。業者が元の所有者から買い、それを買主に売ります。契約は2本ありますが、所有権は元の所有者から買主へ<strong>直接</strong>移ります。業者の収入は<strong>仕入れ値と売値の差額</strong>です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="sec-head"><span class="no">SECTION 2</span><h2>図で見る違い</h2></div>
+  <div class="diagrams">
+    <figure>
+      <span class="tag b">通常の仲介</span>
+      <div class="svgbox">
+        <svg viewBox="0 0 400 270" role="img" aria-label="通常の仲介の図。売主Aと買主Cが直接売買契約を結び、仲介業者は両者と媒介契約を結ぶ。所有権はAからCへ移る。">
+          <defs>
+            <marker id="m-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-ink"/></marker>
+          </defs>
+          <!-- broker -->
+          <rect x="140" y="14" width="120" height="58" rx="6" class="node-b"/>
+          <text x="200" y="40" text-anchor="middle" class="t">仲介業者</text>
+          <text x="200" y="60" text-anchor="middle" class="ts">手数料を受け取る</text>
+          <!-- A -->
+          <rect x="14" y="160" width="110" height="64" rx="6" class="node"/>
+          <text x="69" y="188" text-anchor="middle" class="t">売主 A</text>
+          <text x="69" y="208" text-anchor="middle" class="ts">元の所有者</text>
+          <!-- C -->
+          <rect x="276" y="160" width="110" height="64" rx="6" class="node"/>
+          <text x="331" y="188" text-anchor="middle" class="t">買主 C</text>
+          <text x="331" y="208" text-anchor="middle" class="ts">最終的な所有者</text>
+          <!-- mediation dashed -->
+          <path d="M150 72 L90 158" class="ln-b"/>
+          <path d="M250 72 L310 158" class="ln-b"/>
+          <text x="84" y="112" text-anchor="middle" class="lb">媒介契約</text>
+          <text x="316" y="112" text-anchor="middle" class="lb">媒介契約</text>
+          <!-- sale contract -->
+          <path d="M126 180 L274 180" class="ln-ink" marker-end="url(#m-ink)"/>
+          <text x="200" y="172" text-anchor="middle" class="li">売買契約（1本）</text>
+          <path d="M126 210 L274 210" class="ln-ink" marker-end="url(#m-ink)"/>
+          <text x="200" y="232" text-anchor="middle" class="ts">所有権・登記 A → C</text>
+          <text x="200" y="258" text-anchor="middle" class="ts">業者は契約の当事者にならない</text>
+        </svg>
+      </div>
+      <figcaption>契約は A と C の間の1本だけ。業者は両者と「媒介契約」を結んで橋渡しをします。</figcaption>
+    </figure>
+
+    <figure>
+      <span class="tag s">三為契約</span>
+      <div class="svgbox">
+        <svg viewBox="0 0 400 270" role="img" aria-label="三為契約の図。売主Aと業者Bが第一契約、業者Bと買主Cが第二契約を結ぶ。所有権はBを経由せずAからCへ直接移る。">
+          <defs>
+            <marker id="m-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-s"/></marker>
+            <marker id="m-ink2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-ink"/></marker>
+          </defs>
+          <!-- B -->
+          <rect x="140" y="14" width="120" height="58" rx="6" class="node-s"/>
+          <text x="200" y="40" text-anchor="middle" class="t">業者 B</text>
+          <text x="200" y="60" text-anchor="middle" class="ts">売主として転売</text>
+          <!-- A -->
+          <rect x="14" y="160" width="110" height="64" rx="6" class="node"/>
+          <text x="69" y="188" text-anchor="middle" class="t">売主 A</text>
+          <text x="69" y="208" text-anchor="middle" class="ts">元の所有者</text>
+          <!-- C -->
+          <rect x="276" y="160" width="110" height="64" rx="6" class="node"/>
+          <text x="331" y="188" text-anchor="middle" class="t">買主 C</text>
+          <text x="331" y="208" text-anchor="middle" class="ts">最終的な所有者</text>
+          <!-- contracts -->
+          <path d="M90 158 L150 74" class="ln-s" marker-end="url(#m-s)"/>
+          <path d="M250 74 L310 158" class="ln-s" marker-end="url(#m-s)"/>
+          <text x="78" y="106" text-anchor="middle" class="ls">第一契約</text>
+          <text x="78" y="122" text-anchor="middle" class="ts">A → B</text>
+          <text x="322" y="106" text-anchor="middle" class="ls">第二契約</text>
+          <text x="322" y="122" text-anchor="middle" class="ts">B → C</text>
+          <!-- registration direct -->
+          <path d="M126 192 L274 192" class="ln-reg" marker-end="url(#m-ink2)"/>
+          <text x="200" y="184" text-anchor="middle" class="li">所有権・登記は直接</text>
+          <text x="200" y="212" text-anchor="middle" class="ts">A → C（B は登記簿に載らない）</text>
+          <text x="200" y="258" text-anchor="middle" class="ts">契約は2本、所有権の移転は1回</text>
+        </svg>
+      </div>
+      <figcaption>A–B 間の契約に「所有権は B が指定する第三者（C）に直接移す」という特約を入れるのが仕組みの核です。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="sec-head"><span class="no">SECTION 3</span><h2>項目ごとの比較</h2></div>
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr><th>項目</th><th class="b">通常の仲介</th><th class="s">三為契約</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>買主の契約相手</th><td>元の所有者（A）</td><td>不動産業者（B）</td></tr>
+        <tr><th>業者の立場</th><td>仲介人。契約の当事者ではない</td><td>売主（第二契約）であり買主（第一契約）</td></tr>
+        <tr><th>業者の収入</th><td>仲介手数料<br><small>上限：売買価格×3%＋6万円＋消費税（400万円超の場合）</small></td><td>転売の差額（売値 − 仕入れ値）</td></tr>
+        <tr><th>買主の仲介手数料</th><td>かかる</td><td>原則かからない<br><small>B と C の間にさらに別の仲介会社が入る場合は発生</small></td></tr>
+        <tr><th>契約書の本数</th><td>1本（A–C）</td><td>2本（A–B、B–C）</td></tr>
+        <tr><th>所有権の移り方</th><td>A → C</td><td>A → C（B を経由しない）</td></tr>
+        <tr><th>買主が元の価格を知るか</th><td>知っている（契約相手が A のため）</td><td>通常は知らない。A–B 間の価格は買主に開示されないことが多い</td></tr>
+        <tr><th>契約不適合責任<br><small>（引渡し後の不具合）</small></th><td>売主 A が個人なら、特約で免責や短期（3か月など）にされることが多い</td><td>売主 B は宅建業者なので、<strong>引渡しから2年以上</strong>の責任を負う（宅建業法40条）</td></tr>
+        <tr><th>その他の買主保護</th><td>売主が個人の場合、宅建業法の売主規制は適用されない</td><td>手付金は代金の20%まで、手付金の保全措置、事務所外での契約ならクーリングオフなど、宅建業者が売主の場合の規制が適用される</td></tr>
+        <tr><th>決済</th><td>A・C・仲介業者で1回</td><td>A・B・C が同じ日・同じ場所で、2つの決済を連続して行うのが一般的</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <div class="sec-head"><span class="no">SECTION 4</span><h2>お金の流れを数字で比べる</h2></div>
+  <p class="assume">仮定：物件の市場価格を 3,000万円とします。三為の場合、業者 B は A から 2,600万円で仕入れ、C に 3,000万円で売るものとします。金額は説明用の例で、税金・登記費用・ローン費用は省いています。</p>
+  <div class="money">
+    <div class="ledger">
+      <span class="tag b">通常の仲介</span>
+      <h3>買主 C の支払い</h3>
+      <dl>
+        <dt>物件代金（A へ）</dt><dd>30,000,000円</dd>
+        <dt>仲介手数料（上限）</dt><dd>1,056,000円</dd>
+        <dt class="total">合計</dt><dd class="total">31,056,000円</dd>
+      </dl>
+      <p class="note">手数料＝（3,000万円×3%＋6万円）×1.1。売主 A も同額を上限に手数料を払います。</p>
+    </div>
+    <div class="ledger">
+      <span class="tag s">三為契約</span>
+      <h3>買主 C の支払い</h3>
+      <dl>
+        <dt>物件代金（B へ）</dt><dd>30,000,000円</dd>
+        <dt>仲介手数料</dt><dd>0円</dd>
+        <dt class="total">合計</dt><dd class="total">30,000,000円</dd>
+      </dl>
+      <p class="note">B の粗利は 3,000万 − 2,600万＝400万円。A は早く・確実に現金化できる代わりに、市場価格より安く売っています。</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>買主から見ると、手数料がかからない分だけ三為のほうが安く見えることがあります。ただし物件価格そのものに業者の利益が含まれているので、<strong>物件価格が相場に見合っているか</strong>を周辺の成約事例などで確認することが大切です。</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="sec-head"><span class="no">SECTION 5</span><h2>三為契約の決済当日の流れ</h2></div>
+  <div class="prose"><p>三為では、B が A に代金を払うための資金を C からの代金でまかなうことが多いため、2つの決済を同じ日に順番に行います。</p></div>
+  <ol class="steps">
+    <li><div><b>関係者が一堂に会する</b><span>A・B・C、司法書士、（ローンを使う場合は）金融機関の担当者が集まります。</span></div></li>
+    <li><div><b>C が B に売買代金を支払う</b><span>第二契約（B → C）の決済。C はここで「所有権を受け取ります」という意思（受益の意思表示）を示します。</span></div></li>
+    <li><div><b>B が A に売買代金を支払う</b><span>第一契約（A → B）の決済。C から受け取った資金がそのまま充てられることがあります。</span></div></li>
+    <li><div><b>司法書士が A → C の所有権移転登記を申請</b><span>登記簿上は A から C に直接移ったことになり、B の名前は出てきません。</span></div></li>
+    <li><div><b>鍵・書類の引渡し</b><span>物件の引渡しを受けて完了です。</span></div></li>
+  </ol>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="sec-head"><span class="no">SECTION 6</span><h2>立場ごとのメリットと注意点</h2></div>
+  <div class="pc">
+    <div>
+      <span class="who">業者 B にとって</span>
+      <h3>メリット</h3>
+      <ul>
+        <li>一度自分名義にしないので、<strong>登録免許税・不動産取得税</strong>がかからない</li>
+        <li>買主が決まってから決済するため、在庫リスクと資金負担が小さい</li>
+      </ul>
+    </div>
+    <div>
+      <span class="who">売主 A にとって</span>
+      <h3>メリット・注意点</h3>
+      <ul>
+        <li>業者が買主なので、売却が早く確実に決まりやすい</li>
+        <li>仲介手数料がかからないことが多い</li>
+        <li>その代わり、相場より安い価格になりやすい</li>
+      </ul>
+    </div>
+    <div>
+      <span class="who">買主 C にとって</span>
+      <h3>メリット・注意点</h3>
+      <ul>
+        <li>仲介手数料が原則かからない</li>
+        <li>売主が宅建業者なので、2年以上の契約不適合責任など保護が厚い</li>
+        <li>元の仕入れ値は分からないため、価格の妥当性は自分で確かめる必要がある</li>
+        <li>金融機関によっては三為の物件へのローン審査が厳しく、A–B 間の契約書の提出を求められることがある</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>契約前に買主が確認しておきたいこと</h3>
+    <ul>
+      <li>契約書に「第三者のためにする契約」「他人物売買」である旨の記載があるか</li>
+      <li>B と A の間で売買契約がすでに結ばれているか（宅建業者が他人の物件を売るには、原則としてこれが条件です。宅建業法33条の2）</li>
+      <li>A–B 間の決済が何らかの理由で行われなかった場合、手付金の返還や契約解除がどう扱われるか</li>
+      <li>物件価格が周辺相場と比べて高すぎないか</li>
+      <li>ローンを使う場合、金融機関に三為であることを伝えたうえで審査に通っているか</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <div class="sec-head"><span class="no">SECTION 7</span><h2>よくある質問</h2></div>
+  <div class="faq">
+    <details open>
+      <summary>三為契約は違法ではないのですか？</summary>
+      <div class="a"><p>違法ではありません。2005年の不動産登記法改正で、A → B → C の取引を登記上 A → C と省略する「中間省略登記」はできなくなりました。三為契約は、民法の「第三者のためにする契約」を使って、実際に所有権が A から C へ直接移る形にする方法で、2007年に法務省の見解や宅建業法施行規則の改正によって使える手法として整理されています。</p></div>
+    </details>
+    <details>
+      <summary>中間省略登記と何が違うのですか？</summary>
+      <div class="a"><p>中間省略登記は、実際には A → B → C と所有権が2回動いているのに、登記だけ A → C と書く方法です。事実と登記がずれるため、現在は認められていません。三為契約では、所有権が実際に B を通らず A から C に直接移るので、登記と事実が一致しています。</p></div>
+    </details>
+    <details>
+      <summary>買主にとって三為契約は損なのですか？</summary>
+      <div class="a"><p>一概には言えません。業者の利益が価格に含まれている一方で、仲介手数料がかからず、宅建業者が売主になることで保証や手付金の保護が手厚くなります。リフォームや権利関係の整理など、業者が手を加えたうえで売る物件も多くあります。価格が相場に見合っているかで判断するのが現実的です。</p></div>
+    </details>
+    <details>
+      <summary>「買主の地位の譲渡」とは違うのですか？</summary>
+      <div class="a"><p>似た目的で使われる別の方法です。地位の譲渡では、B が A との契約上の「買主の立場」そのものを C に引き継ぎます。C は A–B 間の契約内容（価格も含む）を引き継ぐため、仕入れ値が C に分かります。三為では契約が2本に分かれるので、通常 A–B 間の価格は C に開示されません。</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- 8 -->
+<section>
+  <div class="sec-head"><span class="no">SECTION 8</span><h2>用語集</h2></div>
+  <dl class="gloss">
+    <dt>三為（さんため）</dt><dd>「第三者のためにする契約」の略称。民法537条に基づく契約形態。</dd>
+    <dt>媒介契約</dt><dd>売主または買主が仲介業者と結ぶ契約。一般・専任・専属専任の3種類がある。</dd>
+    <dt>仲介手数料</dt><dd>仲介業者が成約時に受け取る報酬。上限は宅建業法で決まっている。</dd>
+    <dt>他人物売買</dt><dd>まだ自分の所有になっていない物件を売る契約。三為の第二契約がこれにあたる。</dd>
+    <dt>受益の意思表示</dt><dd>第三者（C）が「その利益を受けます」と示すこと。これにより C に所有権が移る。</dd>
+    <dt>契約不適合責任</dt><dd>引き渡した物件が契約の内容と合わない場合（雨漏り・シロアリなど）に売主が負う責任。</dd>
+    <dt>中間省略登記</dt><dd>実際の所有権移転の途中の人を省いて登記する方法。現在は認められていない。</dd>
+  </dl>
+</section>
+
+<footer>
+  <p>この資料は一般的な仕組みを説明するためのものです。個別の取引の条件や税金については、宅地建物取引士・司法書士・税理士など専門家にご確認ください。</p>
+  <p>金額例は説明用の仮定です。</p>
+</footer>
+
+</div>
+</body>
+</html>
